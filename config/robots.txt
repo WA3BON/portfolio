@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /secure-admin-8f3k9a/

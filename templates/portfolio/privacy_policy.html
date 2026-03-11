@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ owner.name }} - プライバシーポリシー{% endblock %}
+{% block content %}
+
+<section class="section-base mt-24">
+  <div class="section-inner section-white marble text-sm">
+    <h1 class="font-bold text-center mb-10">
+      プライバシーポリシー
+    </h1>
+    <p class="mb-12 whitespace-pre-line">
+      「和三盆 - Wa3bon」では、運営者が提供するサービスにおいて取得するお客様の個人情報について、個人情報の保護に関する法律その他関係法令を遵守し、適切に取り扱い、保護するため、以下のとおりプライバシーポリシー（以下、「本ポリシー」といいます。）を定めます。
+    </p>
+    <ol class="space-y-10">
+      {% for policy in policies %}
+        <li>
+          <p class="font-semibold mb-3">
+            {{ policy.no }}. {{ policy.title }}
+          </p>
+          <p class="leading-relaxed whitespace-pre-line">
+            {{ policy.description }}
+          </p>
+        </li>
+      {% empty %}
+        <p>現在、プライバシーポリシーの情報はありません。</p>
+      {% endfor %}
+    </ol>
+    <h2 class="pt-6 mb-2">お問い合わせ窓口</h2>
+      <p>責任者: {{ owner.admin_name }}</p>
+      <p>メールアドレス: <a href="mailto:{{ owner.email }}">{{ owner.email }}</a></p>
+      {% if owner.address %}
+      <p>住所: {{ owner.address }}</p>
+      {% endif %}
+    <div class="mt-12 border-t border-black/80 pt-6 text-sm text-right">
+      {% if last_policy %}
+        <p>最終更新日: {{ last_policy.updated_at|date:"Y年m月d日" }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

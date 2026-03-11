@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% load static tailwind_tags %}
+{% block title %}{{ owner.name }} - Blog{% endblock %}
+{% block content %}
+
+<section id="home" class="section-base mt-24">
+  <div class="relative section-inner section-white min-h-[40vh] overflow-hidden">
+
+    <!-- BACKGROUND IMAGE -->
+    <img src="{{ owner.Blog_index_image.url }}" alt="{{ owner.name }}"
+      class="absolute inset-0 w-full h-full object-cover" />
+
+    <!-- OVERLAY -->
+    <div class="absolute inset-0 bg-white/60 md:bg-white/40"></div>
+
+    <!-- CONTENT -->
+    <div x-data="typingEffect('{{ owner.blog_subtitle|escapejs }}')" x-init="start()" class="relative z-10
+             flex items-center justify-center
+             min-h-[40vh]">
+      <h1 class="font-serif
+               text-3xl sm:text-4xl md:text-7xl
+               text-center
+               leading-relaxed">
+        <span x-text="display"></span>
+        <span class="inline-block w-[2px] h-[1em]
+                 bg-black ml-1 animate-pulse"></span>
+      </h1>
+    </div>
+  </div>
+</section>
+
+<section id="latest_blogs" class="section-base">
+  <div class="section-inner section-dark dark-marble relative">
+    <!-- vertical section title -->
+    <div class="absolute left-1 md:left-2 top-1/2 -translate-y-1/2 z-20">
+      <span class="text-white tracking-widest text-sm font-serif
+             [writing-mode:vertical-rl] rotate-180">
+        Featured Blogs
+      </span>
+    </div>
+    <div class="relative z-10">
+
+      <!-- carousel -->
+      {% if featured_blogs %}
+      <div class="splide" id="carousel">
+        <div class="splide__track">
+          <ul class="splide__list">
+
+            {% for blog in featured_blogs %}
+            <li class="splide__slide flex justify-center px-2">
+
+              <a href="{% url 'blog:blog_detail' blog.slug %}" class="group relative w-80 max-w-xs h-52
+                      overflow-hidden shadow-lg bg-black rounded-xl">
+
+                <!-- image -->
+                {% if blog.eyecatch %}
+                <img src="{{ blog.eyecatch.url }}" alt="{{ blog.title }}" class="absolute inset-0 w-full h-full object-cover
+                       transition duration-700
+                       group-hover:scale-110
+                       sepia contrast-90 saturate-75 brightness-95">
+                {% else %}
+                <div class="absolute inset-0 bg-white"></div>
+                {% endif %}
+
+                <!-- film grain -->
+                <div class="absolute inset-0 pointer-events-none z-10
+                       opacity-20 mix-blend-overlay
+                       bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.25)_1px,transparent_0)]
+                       bg-[length:3px_3px]"></div>
+
+                <!-- light leak -->
+                <div class="absolute inset-0 pointer-events-none z-10
+                       bg-gradient-to-tr
+                       from-orange-300/30
+                       via-red-300/20
+                       to-transparent
+                       mix-blend-screen"></div>
+
+                <!-- vignette -->
+                <div class="absolute inset-0 pointer-events-none z-10
+                       bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0)_45%,rgba(0,0,0,0.6)_100%)]"></div>
+
+                <!-- overlay -->
+                <div class="absolute inset-0 bg-black/30 z-10"></div>
+
+                <!-- title -->
+                <div class="absolute inset-0 z-20 flex items-center justify-center px-6 text-center">
+                  <h3 class="text-white text-md md:text-xl font-bold tracking-wide">
+                    {{ blog.title }}
+                  </h3>
+                </div>
+
+                <!-- bottom info -->
+                <div class="absolute bottom-3 left-3 right-3 z-20
+                       flex justify-between items-center
+                       text-white text-xs md:text-sm">
+                  <span class="opacity-80">
+                    {{ blog.published_at|date:"Y.m.d" }}
+                  </span>
+
+                  {% if blog.category %}
+                  <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur">
+                    {{ blog.category.name }}
+                  </span>
+                  {% endif %}
+                </div>
+
+              </a>
+            </li>
+            {% endfor %}
+
+          </ul>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section id="categories" class="section-base">
+  <div class="section-inner section-white">
+    <!-- title -->
+    <div class="mb-5">
+      <p class="text-sm md:text-xl text-black/30 mb-2">ブログ全記事</p>
+      <h2 class="text-4xl md:text-7xl font-serif tracking-wide hover:line-through decoration-black decoration-2">
+        Blog Posts
+      </h2>
+    </div>
+    <!-- categories menu -->
+    <div id="categories" class="flex flex-wrap justify-start gap-3 mb-6">
+      <a href="{% url 'blog:blog_index' %}#categories" class="px-4 py-2 rounded-full border
+           text-xs sm:text-sm
+           transition
+           {% if not current_category %}
+             bg-black text-white
+           {% else %}
+             bg-gray-100 hover:bg-gray-200
+           {% endif %}">
+        All
+      </a>
+
+      {% for category in categories %}
+      <a href="{% url 'blog:category_list' category.slug %}#categories" class="px-4 py-2 rounded-full border
+           text-xs sm:text-sm
+           transition
+           {% if current_category == category %}
+             bg-black text-white
+           {% else %}
+             bg-gray-100 hover:bg-gray-200
+           {% endif %}">
+        {{ category.name }}
+      </a>
+      {% endfor %}
+    </div>
+    <!-- grid -->
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {% for blog in blogs %}
+      <li>
+        <a href="{% url 'blog:blog_detail' blog.slug %}" class="w-full portfolio-card">
+
+          <!-- image -->
+          <img src="{{ blog.eyecatch.url }}" alt="{{ blog.title }}" class="w-full h-48 md:h-52 object-cover">
+
+          <!-- contents -->
+          <div class="relative p-5 space-y-3 text-black">
+            <div class="flex flex-col gap-3">
+              <h3 class="text-lg md:text-xl font-bold">
+                {{ blog.title }}
+              </h3>
+              <p class="px-4 py-2 rounded-full border bg-black text-white text-sm self-start">
+                {{ blog.category }}
+              </p>
+            </div>
+            <time class="block text-sm text-black/60" datetime="{{ blog.published_at|date:'Y-m-d' }}">
+              更新日：{{ blog.published_at|date:"Y.m.d" }}
+            </time>
+            <div class="text-sm leading-relaxed text-black/80 line-clamp-2">
+              {{ blog.content|safe }}
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              {% for tag in blog.tags.all %}
+              <span class="px-2 py-1 text-xs rounded-md bg-gray-200 text-gray-700">
+                {{ tag }}
+              </span>
+              {% endfor %}
+            </div>
+            <p class="absolute bottom-2 right-3 text-sm font-medium text-black/50 hover:text-black/80">
+              続きを読む →
+            </p>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% endblock %}

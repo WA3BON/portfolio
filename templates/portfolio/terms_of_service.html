@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ owner.name }} -  利用規約{% endblock %}
+{% block content %}
+
+<section class="section-base mt-24">
+  <div class="section-inner section-white marble text-sm">
+    <h1 class="font-bold text-center mb-10">
+      利用規約
+    </h1>
+    <p class="mb-12 whitespace-pre-line">
+      本利用規約（以下「本規約」）では、「和三盆 - Wa3bon」で提供するポートフォリオおよびブログ機能を含むWebアプリケーションサービス（以下「本サービス」）の利用条件を定めるものです。利用者は、本サービスを利用することにより、本規約に同意したものとみなします。</p>
+    <ol class="space-y-10">
+      {% for term in terms %}
+        <li>
+          <p class="font-semibold mb-3">
+            {{ term.no }}. {{ term.title }}
+          </p>
+          <p class="leading-relaxed whitespace-pre-line">
+            {{ term.description }}
+          </p>
+        </li>
+      {% empty %}
+        <p>現在、利用規約の情報はありません。</p>
+      {% endfor %}
+    </ol>
+    <div class="mt-12 border-t border-black/80 pt-6 text-sm text-right">
+      {% if last_policy %}
+        <p>最終更新日: {{ last_policy.updated_at|date:"Y年m月d日" }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

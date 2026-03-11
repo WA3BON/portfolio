@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Blog｜{{ blog.title }}{% endblock %}
+{% load static tailwind_tags %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+
+<section class="marble flex items-center justify-center px-4 py-20">
+
+  <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,0.25)] overflow-hidden">
+    <!-- close -->
+    <a href="{% url 'blog:blog_index' %}" class="ui-close-btn" aria-label="close">×</a>
+
+    <!-- eyecatch -->
+    {% if blog.eyecatch %}
+    <img src="{{ blog.eyecatch.url }}" alt="{{ blog.title }}" class="w-full h-56 md:h-72 object-cover">
+    {% endif %}
+
+    <div class="p-6 md:p-10 space-y-6">
+
+      <!-- title + category -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+        <h1 class="text-2xl md:text-3xl">{{ blog.title }}</h1>
+
+        <!-- category -->
+        {% if blog.category %}
+        <p class="px-4 py-2 rounded-full border bg-black text-white text-sm self-start md:self-auto">
+          {{ blog.category.name }}
+        </p>
+        {% endif %}
+      </div>
+
+      <!-- date -->
+      <div class="flex flex-wrap items-center gap-4 text-sm text-black/60">
+        <time datetime="{{ blog.published_at|date:'Y-m-d' }}">
+          更新日：{{ blog.published_at|date:"Y.m.d" }}
+        </time>
+      </div>
+
+      <!-- tags -->
+      {% if blog.tags.all %}
+      <div class="flex flex-wrap gap-2">
+        {% for tag in blog.tags.all %}
+        <span class="px-2 py-1 text-xs rounded-md bg-gray-200 text-gray-700">
+          #{{ tag.name }}
+        </span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <!-- content -->
+      <article class="prose prose-neutral max-w-none leading-relaxed">
+        {{ blog.content|safe }}
+      </article>
+
+      <!-- close button -->
+      <div class="pt-10 text-center">
+        <a
+          href="{% url 'blog:blog_index' %}"
+          class="ui-white-btn"
+        >
+          Close
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.blog-content pre,
+.blog-content .ck-code-block {
+  background: #1e1e1e;
+  color: #f8f8f2;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 14px;
+}
+
+.blog-content code {
+  font-family: monospace;
+}
+
+.blog-content p {
+  margin-bottom: 0.75rem;
+}
+
+.blog-content h1,
+.blog-content h2,
+.blog-content h3 {
+  font-weight: bold;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+pre {
+  background: #1e1e1e;
+  color: #f8f8f2;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+code {
+  font-family: monospace;
+}
+</style>
+
+{% endblock %}

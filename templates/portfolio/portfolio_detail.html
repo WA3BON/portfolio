@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}ポートフォリオ{{ portfolio.title }}{% endblock %}
+{% load static tailwind_tags %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<section class="marble flex items-center justify-center px-4 py-20">
+  <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,0.25)] overflow-hidden">
+
+    <!-- close -->
+    <a href="{% url 'portfolio:index' %}#portfolios" class="ui-close-btn" aria-label="close">
+      ×
+    </a>
+
+    <!-- thumbnail -->
+    <img src="{{ portfolio.thumbnail.url }}" class="w-full h-56 md:h-72 object-cover">
+
+    <div class="p-6 md:p-10 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+        <!-- icon + title -->
+        <div class="flex items-center gap-3">
+          {% if portfolio.icon %}
+          <img src="{{ portfolio.icon.url }}" alt="{{ portfolio.title }}" class="w-8 h-8 md:w-9 md:h-9">
+          {% endif %}
+          <h1 class="text-2xl md:text-3xl font-serif">
+            {{ portfolio.title }}
+          </h1>
+        </div>
+
+        <!-- tech stack + GitHub -->
+        <div class="flex flex-wrap gap-2 justify-start md:justify-end">
+          {% for tech in portfolio.tech_stacks.all %}
+          <span class="px-2 py-1 text-xs rounded-md bg-gray-200 text-gray-700">
+            {{ tech }}
+          </span>
+          {% endfor %}
+
+          {% if portfolio.github_url %}
+          <a href="{{ portfolio.github_url }}" target="_blank" rel="noopener">
+            <img src="{% static 'images/github-icon.svg' %}" alt="GitHub"
+              class="w-5 h-5 opacity-70 hover:opacity-100 transition" />
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      <p class="leading-relaxed">
+        {{ portfolio.background }}
+      </p>
+
+      <!-- Tech Stacks detail -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm pt-4">
+        {% if portfolio.frontend %}
+        <div><strong>Frontend</strong><br>{{ portfolio.frontend }}</div>
+        {% endif %}
+
+        {% if portfolio.backend %}
+        <div><strong>Backend</strong><br>{{ portfolio.backend }}</div>
+        {% endif %}
+
+        {% if portfolio.infrastructure %}
+        <div><strong>Infrastructure</strong><br>{{ portfolio.infrastructure }}</div>
+        {% endif %}
+
+        {% if portfolio.database %}
+        <div><strong>Database</strong><br>{{ portfolio.database }}</div>
+        {% endif %}
+
+        {% if portfolio.storage %}
+        <div><strong>Storage</strong><br>{{ portfolio.storage }}</div>
+        {% endif %}
+
+        {% if portfolio.dns %}
+        <div><strong>DNS</strong><br>{{ portfolio.dns }}</div>
+        {% endif %}
+
+        {% if portfolio.cdn %}
+        <div><strong>CDN</strong><br>{{ portfolio.cdn }}</div>
+        {% endif %}
+
+        {% if portfolio.cicd %}
+        <div><strong>CI/CD</strong><br>{{ portfolio.cicd }}</div>
+        {% endif %}
+
+        {% if portfolio.api %}
+        <div><strong>API</strong><br>{{ portfolio.api }}</div>
+        {% endif %}
+      </div>
+
+      <!-- links -->
+      <div class="flex gap-6 pt-6">
+        {% if portfolio.site_url %}
+        <a href="{{ portfolio.site_url }}" target="_blank" class="hover:line-through">
+          Visit Site
+        </a>
+        {% endif %}
+      </div>
+
+      <!-- close -->
+      <div class="pt-10 text-center">
+        <a href="{% url 'portfolio:index' %}#portfolios" class="white-btn-3d">
+          Close
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
