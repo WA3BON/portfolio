@@ -43,6 +43,12 @@
               class="w-5 h-5 opacity-70 hover:opacity-100 transition" />
           </a>
           {% endif %}
+          {% if portfolio.google_play_url %}
+          <a href="{{ portfolio.google_play_url }}" target="_blank" rel="noopener">
+            <img src="{% static 'images/play-store-icon.svg' %}" alt="Google playストア"
+              class="w-5 h-5 opacity-70 hover:opacity-100 transition" />
+          </a>
+          {% endif %}
         </div>
       </div>
       <p class="leading-relaxed">

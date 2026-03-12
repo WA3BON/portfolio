@@ -20,14 +20,8 @@ class Portfolio(models.Model):
     title = models.CharField("プロジェクト名", max_length=100)
     thumbnail = CloudinaryField("サムネイル画像", blank=True, null=True)
     icon = CloudinaryField("アイコン", blank=True, null=True)
-    description = models.TextField(
-        "概要（説明）", help_text="プロジェクトの目的・特徴を1〜2文で記載", blank=True
-    )
-    background = models.TextField(
-        "詳しい開発経緯・開発内容",
-        help_text="プロジェクトの開発経緯・特徴を6〜10文で記載",
-        blank=True,
-    )
+    description = models.TextField("概要（説明）", help_text="プロジェクトの目的・特徴を1〜2文で記載", blank=True)
+    background = models.TextField("詳しい開発経緯・開発内容", help_text="プロジェクトの開発経緯・特徴を6〜10文で記載", blank=True,)
     tech_stacks = models.ManyToManyField(
         Tech_stacks,
         max_length=255,
@@ -46,6 +40,7 @@ class Portfolio(models.Model):
     cicd = models.CharField("CI/CD", max_length=100, blank=True)
     site_url = models.URLField("本番URL", blank=True)
     github_url = models.URLField("GitHubリポジトリ", blank=True)
+    google_play_url = models.URLField("Google Playストア", blank=True)
     created_at = models.DateField("制作日")
     is_public = models.BooleanField("公開中", default=True)
 
@@ -61,9 +56,7 @@ class Owner(models.Model):
     name = models.CharField("名前", max_length=100)
     admin_name = models.CharField("管理者名", max_length=100, blank=True)
     address = models.CharField("住所", max_length=100, blank=True)
-    title = models.CharField(
-        "肩書き", max_length=150, help_text="例: Web Developer / Backend Engineer"
-    )
+    title = models.CharField("肩書き", max_length=150, help_text="例: Web Developer / Backend Engineer")
     bio = models.TextField("自己紹介")
     avatar = CloudinaryField("プロフィール画像", folder="owner/", blank=True, null=True)
     email = models.EmailField("メールアドレス", blank=True)
@@ -79,18 +72,10 @@ class Owner(models.Model):
     ogp_title = models.CharField("OGP用タイトル", max_length=200, blank=True)
     ogp_description = models.TextField("OGP用概要", blank=True)
     index_subtitle = models.TextField("インデックスページのサブタイトル", blank=True)
-    blog_subtitle = models.TextField(
-        "ブログインデックスページのサブタイトル", blank=True
-    )
-    skill_image = CloudinaryField(
-        "スキルページの画像", folder="owner/", blank=True, null=True
-    )
-    index_image = CloudinaryField(
-        "インデックスページの画像", folder="owner/", blank=True, null=True
-    )
-    Blog_index_image = CloudinaryField(
-        "ブログインデックスページの画像", folder="owner/", blank=True, null=True
-    )
+    blog_subtitle = models.TextField("ブログインデックスページのサブタイトル", blank=True)
+    skill_image = CloudinaryField("スキルページの画像", folder="owner/", blank=True, null=True)
+    index_image = CloudinaryField("インデックスページの画像", folder="owner/", blank=True, null=True)
+    Blog_index_image = CloudinaryField("ブログインデックスページの画像", folder="owner/", blank=True, null=True)
 
     class Meta:
         verbose_name = "所有者情報"
