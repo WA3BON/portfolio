@@ -139,6 +139,11 @@
           <form method="post" action="{% url 'portfolio:index' %}#contact" class="space-y-6">
             {% csrf_token %}
 
+            <!-- Honeypot: hidden from humans, bots fill this in -->
+            <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+              <input type="text" name="website" tabindex="-1" autocomplete="off" value="">
+            </div>
+
             <input type="text" name="name" placeholder="お名前" class="w-full bg-transparent border-b border-white/20
                      py-2 focus:border-white outline-none">
 
@@ -147,6 +152,10 @@
 
             <textarea name="message" rows="4" placeholder="メッセージ" class="w-full bg-transparent border-b border-white/20
                      py-2 focus:border-white outline-none resize-none"></textarea>
+
+            {% if turnstile_site_key %}
+            <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-theme="dark"></div>
+            {% endif %}
 
             <button type="submit" class="white-btn-3d">
               {% if messages %}
@@ -262,6 +271,9 @@
   {% endblock %}
 
   <!-- JS -->
+  {% if turnstile_site_key %}
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  {% endif %}
   <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.3/dist/js/splide.min.js"></script>
   <script src="{% static 'js/common.js' %}"></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.0/dist/cdn.min.js" defer></script>
